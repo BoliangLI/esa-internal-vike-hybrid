@@ -43,6 +43,7 @@ export default function Page() {
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
+        credentials: 'omit',
         headers: {
           'Content-Type': 'application/json',
           ...extraHeaders,
