@@ -116,10 +116,10 @@ export default {
       headers.set('CDN-Cache-Control', 'public, max-age=10, stale-while-revalidate=60');
       headers.set('Cache-Control', 'public, max-age=0, s-maxage=10, stale-while-revalidate=60');
       headers.set('Cache-Tag', 'isr-demo');
-    } else if (pathname === '/revalidate' || pathname === '/revalidate/index.pageContext.json') {
+    } else if (/^\/revalidate(?:-shared|-control)?(?:\/index\.pageContext\.json)?$/.test(pathname)) {
       headers.set('CDN-Cache-Control', 'public, max-age=60, stale-while-revalidate=120');
       headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=120');
-      headers.set('Cache-Tag', 'revalidate-demo');
+      headers.set('Cache-Tag', pathname.startsWith('/revalidate-control') ? 'revalidate-control' : 'revalidate-demo');
     }
 
     if (pathname === '/streaming') {
