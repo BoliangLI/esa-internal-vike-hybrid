@@ -92,25 +92,26 @@ export default function Page() {
   }
 
   return (
-    <div className="space-y-10">
-      <section className="border-t-2 border-[var(--ink)] pt-6">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--ink-muted)]">
+    <div className="framework-home space-y-10">
+      <section className="hero">
+        <div className="hero-kicker">
           <span>{t('overview.eyebrowLeft')}</span>
           <span aria-hidden="true">/</span>
           <span>{t('overview.eyebrowRight')}</span>
         </div>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
+        <h1>
           {t('overview.title')}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+        <p>
           {t('overview.description')}
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border)] pt-4 font-mono text-xs text-[var(--ink-muted)]">
-          <span>{t('overview.metaIndexMode')}</span>
-          <span>
-            {t('overview.metaBuilt')} {data.renderedAt}
-          </span>
-          <span>{t('overview.metaFramework')}</span>
+        <div className="hero-actions">
+          <a href="#matrix-heading">
+            {t('hero.routes')} <span aria-hidden="true">↓</span>
+          </a>
+          <a href="/ssr">
+            {t('hero.ssr')} <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
 
@@ -171,6 +172,14 @@ export default function Page() {
               </tbody>
             </table>
           </div>
+        </div>
+
+        <div className="build-details">
+          <span>{t('overview.metaIndexMode')}</span>
+          <span>
+            {t('overview.metaBuilt')} {data.renderedAt}
+          </span>
+          <span>{t('overview.metaFramework')}</span>
         </div>
       </section>
 

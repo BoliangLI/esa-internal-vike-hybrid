@@ -22,8 +22,10 @@ const en = {
   'common.open': 'Open →',
   'common.loading': 'Loading…',
 
-  'overview.eyebrowLeft': 'Alibaba Cloud ESA Pages',
-  'overview.eyebrowRight': 'Zero-Config Hybrid Reference',
+  'overview.eyebrowLeft': 'ESA Pages',
+  'overview.eyebrowRight': 'Hybrid rendering',
+  'hero.routes': 'Explore routes',
+  'hero.ssr': 'Try SSR',
   'overview.title': 'Vike + React 19 Full-Stack Hybrid Rendering Matrix',
   'overview.description':
     'Zero-config reference template packaged directly by esa-pcg-cli without any @alicloud-esa/* runtime dependency. Demonstrates Vike partial build-time SSG prerendering, standard HTTP header-driven ISR (with index.pageContext.json co-invalidation), per-request SSR, react-streaming Suspense SSR, API endpoints, and HttpOnly cookie mutations.',
@@ -191,8 +193,10 @@ const zh: Record<MessageKey, string> = {
   'common.open': '查看 →',
   'common.loading': '加载中…',
 
-  'overview.eyebrowLeft': '阿里云 ESA Pages',
-  'overview.eyebrowRight': '零配置混合渲染参考模板',
+  'overview.eyebrowLeft': 'ESA Pages',
+  'overview.eyebrowRight': '混合渲染',
+  'hero.routes': '浏览路由',
+  'hero.ssr': '体验 SSR',
   'overview.title': 'Vike + React 19 全栈混合渲染能力矩阵',
   'overview.description':
     '零配置接入参考模板，无需安装任何 @alicloud-esa/* 运行时依赖，直接由 esa-pcg-cli 识别并打包。完整演示 Vike 部分路由构建期 SSG 预渲染、基于标准 HTTP 响应头的 ISR（自动联动失效 index.pageContext.json）、实时 SSR、react-streaming 流式渲染、服务端 API 与 HttpOnly Cookie 表单提交。',
