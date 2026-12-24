@@ -61,7 +61,7 @@ const en = {
   'overview.route.actions.summary':
     'Server mutations via POST /api/notes persisting structured notes in an HttpOnly cookie.',
   'overview.probeHeading': 'Quick Origin API Probe',
-  'overview.probeSubtitle': 'GET /api/time shows the X-Vike-Server-Entry header as serverEntry. Expect +serverEntry.ts on EFC and null in vike dev.',
+  'overview.probeSubtitle': 'Verify live Web Fetch API handler response from GET /api/time.',
   'overview.probeButton': 'Fetch /api/time',
   'overview.probeRunning': 'Fetching…',
 
@@ -232,7 +232,7 @@ const zh: Record<MessageKey, string> = {
   'overview.route.actions.summary':
     '通过 POST /api/notes 将结构化笔记写入 HttpOnly Cookie，并在 SSR 阶段由 +data.ts 读取回显。',
   'overview.probeHeading': '源站 API 快速探测',
-  'overview.probeSubtitle': '请求 GET /api/time，查看响应头 X-Vike-Server-Entry。下方的 serverEntry 在 EFC 中为 +serverEntry.ts，在 vike dev 中为 null。',
+  'overview.probeSubtitle': '直接调用 GET /api/time 验证服务端 Web Fetch API 响应。',
   'overview.probeButton': '请求 /api/time',
   'overview.probeRunning': '请求中…',
 

@@ -83,8 +83,7 @@ export default function Page() {
       const res = await fetch('/api/time', { cache: 'no-store' });
       const json = await res.json();
       setProbeLatency(Math.round(performance.now() - start));
-      const serverEntry = res.headers.get('X-Vike-Server-Entry');
-      setProbeOutput(JSON.stringify({ status: res.status, serverEntry, body: json }, null, 2));
+      setProbeOutput(JSON.stringify({ status: res.status, body: json }, null, 2));
     } catch (err) {
       setProbeOutput(err instanceof Error ? err.message : 'Request failed');
     } finally {
