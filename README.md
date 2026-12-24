@@ -6,6 +6,14 @@ same cache policy for ISR pages and their `index.pageContext.json` responses.
 Run `npm run dev` for local development. Shared caching and on-demand
 invalidation require the PCG runtime.
 
+In production, [`+serverEntry.ts`](https://vike.dev/serverEntry) wraps
+`+server.ts` via `vike:server`. It exports a Fetch handler for EFC, which
+owns the HTTP listener. The wrapper forwards the response stream and adds
+`X-Vike-Server-Entry`. Use the homepage probe to request `/api/time` and
+check that `serverEntry` is `"+serverEntry.ts"`. Expect `null` during
+`vike dev`, where Vite runs `+server.ts` directly. Static assets and
+prerendered HTML bypass the production handler.
+
 | Route | Page renderer and check |
 | --- | --- |
 | `/` | The default `vike-react` integration renders the overview and navigation. |
