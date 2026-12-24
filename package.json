@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@alicloud-esa/functions": "^0.1.1",
+    "@vikejs/hono": "^0.4.4",
+    "hono": "^4.13.28",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-streaming": "^0.4.19",

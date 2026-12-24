@@ -1,5 +1,11 @@
 # Vike hybrid
 
+Vike loads `+server.ts` in development and production. It registers `vike(app)`
+before the Hono routes for time, echo, notes and cache refresh. Hono sets the
+same cache policy for ISR pages and their `index.pageContext.json` responses.
+Run `npm run dev` for local development. Shared caching and on-demand
+invalidation require the PCG runtime.
+
 | Route | Page renderer and check |
 | --- | --- |
 | `/` | The default `vike-react` integration renders the overview and navigation. |

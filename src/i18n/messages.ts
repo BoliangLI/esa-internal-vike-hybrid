@@ -29,7 +29,7 @@ const en = {
   'overview.title': 'Vike + React 19 Full-Stack Hybrid Rendering Matrix',
   'overview.description':
     'Zero-config reference template packaged directly by esa-pcg-cli without any @alicloud-esa/* runtime dependency. Demonstrates Vike partial build-time SSG prerendering, standard HTTP header-driven ISR (with index.pageContext.json co-invalidation), per-request SSR, react-streaming Suspense SSR, API endpoints, and HttpOnly cookie mutations.',
-  'overview.metaIndexMode': 'Integration: vike build + Web Fetch entry-server',
+  'overview.metaIndexMode': 'Integration: Vike + Hono (+server.ts)',
   'overview.metaBuilt': 'Rendered:',
   'overview.metaFramework': 'Zero-Config PCG Runtime',
   'overview.matrixHeading': 'Rendering Mode Matrix',
@@ -56,7 +56,7 @@ const en = {
     'stream: "web" + react-streaming useAsync() progressively streams three Suspense boundaries over HTTP chunks.',
   'overview.route.api.mode': 'API',
   'overview.route.api.summary':
-    'Web Fetch handlers in src/entry-server.ts for GET /api/time and POST /api/echo (SHA-256).',
+    'Hono routes in +server.ts for GET /api/time and POST /api/echo (SHA-256).',
   'overview.route.actions.mode': 'Actions',
   'overview.route.actions.summary':
     'Server mutations via POST /api/notes persisting structured notes in an HttpOnly cookie.',
@@ -84,7 +84,7 @@ const en = {
   'isr.badge': 'ISR · Header-Driven',
   'isr.title': 'Incremental Static Regeneration (Standard HTTP Headers)',
   'isr.description':
-    'Zero-config ISR powered by standard CDN-Cache-Control and Cache-Tag headers attached in src/entry-server.ts for /isr and /isr/index.pageContext.json. esa-pcg-cli caches both responses in PCG L2 for 10s fresh + 60s SWR.',
+    'Zero-config ISR powered by standard CDN-Cache-Control and Cache-Tag headers attached in +server.ts for /isr and /isr/index.pageContext.json. esa-pcg-cli caches both responses in PCG L2 for 10s fresh + 60s SWR.',
   'isr.cachedSnapshot': 'Cached Snapshot (UTC)',
   'isr.generationId': 'Generation ID',
   'isr.sharedCacheTtl': 'Shared Cache Policy',
@@ -112,7 +112,7 @@ const en = {
   'ssr.badge': 'SSR · Per-Request',
   'ssr.title': 'Dynamic Server-Side Rendering',
   'ssr.description':
-    'Rendered on every request via pages/ssr/+data.ts. Inspect live server timestamps, URL query reflection, Node runtime metadata, and ESA edge context passed from src/entry-server.ts.',
+    'Rendered on every request via pages/ssr/+data.ts. Inspect live server timestamps, URL query reflection, Node runtime metadata, and request details from the forwarded headers.',
   'ssr.renderedAt': 'Rendered At (UTC)',
   'ssr.requestId': 'Request ID',
   'ssr.clientIp': 'Client Address',
@@ -139,7 +139,7 @@ const en = {
   'api.badge': 'API · Web Fetch Handlers',
   'api.title': 'Vike Server API Endpoints',
   'api.description':
-    'Interactive console for GET /api/time and POST /api/echo implemented inside src/entry-server.ts alongside Vike renderPage().',
+    'Interactive console for GET /api/time and POST /api/echo implemented inside +server.ts using Hono.',
   'api.getHeading': 'GET /api/time',
   'api.getDesc': 'Returns live server timestamp, Node runtime info, and request UUID.',
   'api.getButton': 'Send GET Request',
@@ -154,7 +154,7 @@ const en = {
   'actions.directive': '+data.ts · POST /api/notes · Set-Cookie (HttpOnly)',
   'actions.title': 'Server Mutations & Cookie Persistence',
   'actions.description':
-    'Submits form payloads to POST /api/notes inside src/entry-server.ts, persisting notes in an HttpOnly cookie (esa_vike_notes) read back by pages/actions/+data.ts on SSR.',
+    'Submits form payloads to POST /api/notes inside +server.ts, persisting notes in an HttpOnly cookie (esa_vike_notes) read back by pages/actions/+data.ts on SSR.',
   'actions.formHeading': 'Append a Note',
   'actions.authorLabel': 'Author',
   'actions.authorPlaceholder': 'ESA Engineer',
@@ -200,7 +200,7 @@ const zh: Record<MessageKey, string> = {
   'overview.title': 'Vike + React 19 全栈混合渲染能力矩阵',
   'overview.description':
     '零配置接入参考模板，无需安装任何 @alicloud-esa/* 运行时依赖，直接由 esa-pcg-cli 识别并打包。完整演示 Vike 部分路由构建期 SSG 预渲染、基于标准 HTTP 响应头的 ISR（自动联动失效 index.pageContext.json）、实时 SSR、react-streaming 流式渲染、服务端 API 与 HttpOnly Cookie 表单提交。',
-  'overview.metaIndexMode': '接入方式：vike build + Web Fetch entry-server',
+  'overview.metaIndexMode': '接入方式：Vike + Hono (+server.ts)',
   'overview.metaBuilt': '渲染时间：',
   'overview.metaFramework': 'Zero-Config PCG 运行时',
   'overview.matrixHeading': '渲染模式路由矩阵',
@@ -227,7 +227,7 @@ const zh: Record<MessageKey, string> = {
     'stream: "web" + react-streaming useAsync() 渐进式流式下发三个 React <Suspense> 区块。',
   'overview.route.api.mode': 'API',
   'overview.route.api.summary':
-    '在 src/entry-server.ts 中通过标准 Web Fetch 处理 GET /api/time 与 POST /api/echo（计算 SHA-256）。',
+    '在 +server.ts 中通过 Hono 处理 GET /api/time 与 POST /api/echo（计算 SHA-256）。',
   'overview.route.actions.mode': '表单动作',
   'overview.route.actions.summary':
     '通过 POST /api/notes 将结构化笔记写入 HttpOnly Cookie，并在 SSR 阶段由 +data.ts 读取回显。',
@@ -254,7 +254,7 @@ const zh: Record<MessageKey, string> = {
   'isr.badge': 'ISR · 标准 HTTP 响应头',
   'isr.title': '增量静态再生（标准 HTTP 响应头驱动）',
   'isr.description':
-    '零配置 ISR 由 src/entry-server.ts 为 /isr 与 /isr/index.pageContext.json 附加的标准 CDN-Cache-Control 与 Cache-Tag 响应头驱动，由 esa-pcg-cli 缓存在 PCG L2（10s 新鲜 + 60s SWR）。',
+    '零配置 ISR 由 +server.ts 为 /isr 与 /isr/index.pageContext.json 附加的标准 CDN-Cache-Control 与 Cache-Tag 响应头驱动，由 esa-pcg-cli 缓存在 PCG L2（10s 新鲜 + 60s SWR）。',
   'isr.cachedSnapshot': '缓存快照时间 (UTC)',
   'isr.generationId': '快照生成 ID',
   'isr.sharedCacheTtl': '共享缓存策略',
@@ -282,7 +282,7 @@ const zh: Record<MessageKey, string> = {
   'ssr.badge': 'SSR · 动态渲染',
   'ssr.title': '服务端实时动态渲染',
   'ssr.description':
-    '每次请求实时执行 pages/ssr/+data.ts，返回最新服务端时间戳、查询参数回显、Node 运行时信息与 src/entry-server.ts 传入的 ESA 边缘上下文。',
+    '每次请求实时执行 pages/ssr/+data.ts，返回最新服务端时间戳、查询参数回显、Node 运行时信息与 从请求头读取的边缘信息。',
   'ssr.renderedAt': '渲染时间 (UTC)',
   'ssr.requestId': '请求追踪 ID',
   'ssr.clientIp': '客户端地址',
@@ -309,7 +309,7 @@ const zh: Record<MessageKey, string> = {
   'api.badge': 'API · Web Fetch 接口',
   'api.title': 'Vike 服务端 API 端点',
   'api.description':
-    '交互测试在 src/entry-server.ts 中与 Vike renderPage() 并行实现的 GET /api/time 与 POST /api/echo 接口。',
+    '交互测试在 +server.ts 中通过 Hono 实现的 GET /api/time 与 POST /api/echo 接口。',
   'api.getHeading': 'GET /api/time',
   'api.getDesc': '返回当前服务端 UTC 时间、Node 运行时版本与随机请求 ID。',
   'api.getButton': '发起 GET 请求',
@@ -324,7 +324,7 @@ const zh: Record<MessageKey, string> = {
   'actions.directive': '+data.ts · POST /api/notes · Set-Cookie (HttpOnly)',
   'actions.title': '服务端表单提交与 Cookie 持久化',
   'actions.description':
-    '向 src/entry-server.ts 中的 POST /api/notes 提交表单数据，将笔记持久化在 HttpOnly Cookie (esa_vike_notes) 中，并在 SSR 时由 pages/actions/+data.ts 读取渲染。',
+    '向 +server.ts 中的 POST /api/notes 提交表单数据，将笔记持久化在 HttpOnly Cookie (esa_vike_notes) 中，并在 SSR 时由 pages/actions/+data.ts 读取渲染。',
   'actions.formHeading': '添加一条笔记',
   'actions.authorLabel': '作者',
   'actions.authorPlaceholder': 'ESA 工程师',
