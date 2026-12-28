@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { revalidateByPath, revalidateByTag } from '@alicloud-esa/functions';
 import { Hono } from 'hono';
 import vike from '@vikejs/hono';
+import type { Server } from 'vike/types';
 import {
   parseNotesFromCookieHeader,
   noteHeaders,
@@ -114,4 +115,4 @@ app.post('/api/revalidate/functions', async (c) => {
   return Response.json({ ok: true, result }, { headers: { 'Cache-Control': 'private, no-store' } });
 });
 
-export default { fetch: app.fetch };
+export default { fetch: app.fetch } satisfies Server;
